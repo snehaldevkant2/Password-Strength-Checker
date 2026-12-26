@@ -88,7 +88,7 @@ python -m pytest -q
 The tests cover common passwords, character diversity, pattern detection, Unicode input,
 password length limits, and reused-password detection.
 
-## Mentor-Review Improvements Implemented
+## Project Enhancements
 
 - Added a dedicated home page and navigation
 - Added clear minimum and maximum password-length rules
