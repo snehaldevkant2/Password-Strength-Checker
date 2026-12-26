@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Strength Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Password Strength Checker</a>
+            <a class="nav-link text-light" href="/">Home</a>
+            <a class="nav-link text-light" href="/about">About</a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h3 mb-4">Check a password</h1>
+
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input id="password" class="form-control" type="password" autocomplete="off"
+                                   placeholder="Enter 12 to 25 characters"
+                                   minlength="12" maxlength="64" aria-describedby="password-length-help toggle-password">
+                            <button id="toggle-password" class="btn btn-outline-secondary" type="button">
+                                Show
+                            </button>
+                        </div>
+                        <div id="password-length-help" class="form-text">Required length: 12–25 characters.</div>
+
+                        <div class="d-flex gap-2 mt-3">
+                            <button id="analyze-button" class="btn btn-primary" type="button">Analyze password</button>
+                            <button id="clear-button" class="btn btn-outline-secondary" type="button">Clear</button>
+                            <button id="generate-button" class="btn btn-outline-success" type="button">Generate</button>
+                            <a id="about-button" class="btn" href="/about">About</a>
+                        </div>
+
+                        <section id="results" class="mt-4 d-none" aria-live="polite">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h2 class="h5 mb-2">Password strength</h2>
+                                <span id="strength-label" class="badge">Weak</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Password strength">
+                                <div id="strength-meter" class="progress-bar" style="width: 0%"></div>
+                            </div>
+
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-6">
+                                    <h3 class="h6">Analysis</h3>
+                                    <ul id="analysis-list" class="mb-0"></ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="h6">Suggestions</h3>
+                                    <ul id="suggestions-list" class="mb-0"></ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <p id="error-message" class="text-danger mt-3 mb-0 d-none"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
