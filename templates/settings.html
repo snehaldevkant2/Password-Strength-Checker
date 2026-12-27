@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Application Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="about-page">
+    <script>
+        if (localStorage.getItem("password-checker-theme") === "dark") {
+            document.body.classList.add("dark-theme");
+        }
+    </script>
+    <main class="container py-5">
+        <a href="/" id="about-button" class="btn mb-4">&larr; Back to home</a>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Application Settings</h1>
+                <form method="post" action="/settings">
+                    <input type="hidden" name="session_id" value="{{ settings.session_id }}">
+
+                    <div class="mb-3">
+                        <label for="theme" class="form-label">Theme</label>
+                        <select id="theme" name="theme" class="form-select">
+                            <option value="light" {% if settings.theme == "light" %}selected{% endif %}>Light</option>
+                            <option value="dark" {% if settings.theme == "dark" %}selected{% endif %}>Dark</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="show_suggestions"
+                               name="show_suggestions" {% if settings.show_suggestions %}checked{% endif %}>
+                        <label class="form-check-label" for="show_suggestions">Show improvement suggestions</label>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="enable_password_generator"
+                               name="enable_password_generator" {% if settings.enable_password_generator %}checked{% endif %}>
+                        <label class="form-check-label" for="enable_password_generator">Enable password generator</label>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script>
+        const SESSION_KEY = "password-checker-session";
+        const sessionId = localStorage.getItem(SESSION_KEY)
+            || "anonymous-browser-session";
+        const sessionInput = document.querySelector('input[name="session_id"]');
+
+        if (sessionInput) {
+            sessionInput.value = sessionId;
+        }
+
+        const url = new URL(window.location.href);
+        if (!url.searchParams.has("session_id")) {
+            url.searchParams.set("session_id", sessionId);
+            window.location.replace(url.toString());
+        }
+
+        document.querySelector("form").addEventListener("submit", () => {
+            localStorage.setItem("password-checker-theme",
+                document.getElementById("theme").value);
+            localStorage.setItem("password-checker-show-suggestions",
+                document.getElementById("show_suggestions").checked ? "true" : "false");
+            localStorage.setItem("password-checker-enable-generator",
+                document.getElementById("enable_password_generator").checked ? "true" : "false");
+        });
+    </script>
+</body>
+</html>

@@ -8,6 +8,27 @@ const errorMessage = document.getElementById("error-message");
 const MIN_PASSWORD_LENGTH = 12;
 const MAX_PASSWORD_LENGTH = 25;
 const PASSWORD_HISTORY_KEY = "password-checker-history";
+const SESSION_KEY = "password-checker-session";
+
+if (localStorage.getItem("password-checker-theme") === "dark") {
+    document.body.classList.add("dark-theme");
+}
+
+if (localStorage.getItem("password-checker-enable-generator") === "false"
+    && generateButton) {
+    generateButton.hidden = true;
+}
+
+function getSessionId() {
+    let sessionId = localStorage.getItem(SESSION_KEY);
+    if (!sessionId) {
+        sessionId = crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        localStorage.setItem(SESSION_KEY, sessionId);
+    }
+    return sessionId;
+}
 
 async function sha256(value) {
     const data = new TextEncoder().encode(value);
@@ -86,7 +107,8 @@ async function analyzePassword() {
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({
                 password: password,
-                previous_password_hashes: getPasswordHistory()
+                previous_password_hashes: getPasswordHistory(),
+                session_id: getSessionId()
             })
         });
 
@@ -140,6 +162,11 @@ function renderResult(result) {
         analysisItems.map(item => `<li>${escapeHtml(item)}</li>`).join("");
     document.getElementById("suggestions-list").innerHTML =
         result.suggestions.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+    const suggestionsSection = document
+        .getElementById("suggestions-list")
+        .closest(".col-md-6");
+    suggestionsSection.hidden =
+        localStorage.getItem("password-checker-show-suggestions") === "false";
 }
 
 function escapeHtml(value) {

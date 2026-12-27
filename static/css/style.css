@@ -2,6 +2,27 @@ body {
     background: #f4f7fb;
 }
 
+body.dark-theme {
+    background: #212529;
+    color: #f8f9fa;
+}
+
+body.dark-theme .card,
+body.dark-theme .about-feature,
+body.dark-theme .table {
+    background: #343a40;
+    color: #f8f9fa;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select,
+body.dark-theme .table td,
+body.dark-theme .table th {
+    background: #343a40;
+    color: #f8f9fa;
+    border-color: #495057;
+}
+
 #toggle-password,
 #clear-button,
 #generate-button {

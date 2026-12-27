@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="home-page">
+    <script>
+        if (localStorage.getItem("password-checker-theme") === "dark") {
+            document.body.classList.add("dark-theme");
+        }
+    </script>
     <main class="container">
         <section class="home-hero">
             <span class="badge text-bg-primary mb-3">Cybersecurity Project</span>
@@ -23,6 +28,12 @@
                 </a>
                 <a class="btn home-action home-about-button" href="/about">
                     About
+                </a>
+                <a class="btn home-action home-checker-button" href="/history">
+                    History
+                </a>
+                <a class="btn home-action home-about-button" href="/settings">
+                    Settings
                 </a>
             </div>
         </section>

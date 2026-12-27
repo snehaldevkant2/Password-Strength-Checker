@@ -25,6 +25,9 @@ that help prevent recently used passwords from being reused.
 - Error when one of the last three passwords is reused
 - Improvement suggestions
 - Responsive Bootstrap interface
+- SQLite analysis-history metadata
+- Application Settings page
+- History page
 
 ## Security and Privacy
 
@@ -43,6 +46,8 @@ project.
 | `/checker` | Password Strength Checker |
 | `/about` | About page |
 | `/analyze` | JSON password analysis endpoint |
+| `/history` | Anonymous analysis-history page |
+| `/settings` | Application settings page |
 
 ## Project Structure
 
@@ -60,10 +65,43 @@ Password-Strength-Checker/
 |-- templates/
 |   |-- home.html
 |   |-- index.html
-|   `-- about.html
+|   |-- about.html
+|   |-- history.html
+|   `-- settings.html
 `-- tests/
     `-- test_password_checker.py
 ```
+
+## Database
+
+SQLite metadata is stored in `instance/password-checker.db`.
+
+The `analysis_history` table stores only:
+
+- Session identifier
+- Password length
+- Strength level
+- Creation timestamp
+
+Plaintext passwords and password hashes are not stored in SQLite. Browser `localStorage`
+contains only SHA-256 hashes of the last three passwords for reuse detection.
+
+## Testing Checklist
+
+- Empty and short passwords
+- Minimum 12-character boundary
+- Maximum 25-character boundary
+- Common passwords
+- Sequential and repeated patterns
+- Unicode characters
+- Reused-password blocking
+- Home, checker, About, History, and Settings routes
+- Database metadata without plaintext passwords
+
+## Diagrams
+
+Architecture and workflow diagrams are available in [docs/diagrams.md](docs/diagrams.md).
+The final project report is available in [docs/project-report.md](docs/project-report.md).
 
 ## Setup on Windows
 
