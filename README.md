@@ -121,6 +121,11 @@ python -m pytest -q
 The tests cover common passwords, character diversity, pattern detection, Unicode input,
 password length limits, and reused-password detection.
 
+## Project Report and Demo Video
+
+- [Download the project report](Password-Strength-Checker-Final_Report.docx)
+- [Watch the project demo video](Password%20Strength%20Checker.mp4)
+
 ## Project Enhancements
 
 - Added a dedicated home page and navigation
