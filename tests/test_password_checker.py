@@ -133,14 +133,15 @@ def test_valid_analysis_is_saved_without_password():
     })
 
     assert response.status_code == 200
-    record = app_module.AnalysisHistory.query.filter_by(
-        session_id="database-test-session"
-    ).first()
-    assert record is not None
-    assert record.password_length == len(password)
-    assert record.strength_level in ("Weak", "Medium", "Strong")
-    app_module.db.session.delete(record)
-    app_module.db.session.commit()
+    with app_module.app.app_context():
+        record = app_module.AnalysisHistory.query.filter_by(
+            session_id="database-test-session"
+        ).first()
+        assert record is not None
+        assert record.password_length == len(password)
+        assert record.strength_level in ("Weak", "Medium", "Strong")
+        app_module.db.session.delete(record)
+        app_module.db.session.commit()
 
 
 def test_database_has_no_password_column():

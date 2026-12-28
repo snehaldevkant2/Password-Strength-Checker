@@ -98,11 +98,6 @@ contains only SHA-256 hashes of the last three passwords for reuse detection.
 - Home, checker, About, History, and Settings routes
 - Database metadata without plaintext passwords
 
-## Diagrams
-
-Architecture and workflow diagrams are available in [docs/diagrams.md](docs/diagrams.md).
-The final project report is available in [docs/project-report.md](docs/project-report.md).
-
 ## Setup on Windows
 
 ```powershell
